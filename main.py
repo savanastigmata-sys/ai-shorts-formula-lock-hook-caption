@@ -44,6 +44,11 @@ def main() -> int:
     # No trailing newline: the file is exactly the entry, nothing else.
     with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Read back and verify: the file on disk must be exactly the entry.
+    with open(out_path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise AssertionError("read-back mismatch")
     return 0
 
 
